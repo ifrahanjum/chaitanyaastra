@@ -12,6 +12,24 @@ interface PreloadOptions {
 
 const sequenceCache: Record<string, HTMLImageElement[]> = {};
 const MAX_CONCURRENT_PRELOADS = 8;
+const DECODE_TIMEOUT_MS = 2000;
+
+function decodeWithTimeout(img: HTMLImageElement, timeoutMs: number): Promise<void> {
+  if (!('decode' in img) || typeof img.decode !== 'function') {
+    return Promise.resolve();
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    img.decode().catch(() => {
+      // Fall back to the already-loaded HTMLImageElement if GPU decode fails
+    }),
+    new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, timeoutMs);
+    }),
+  ]).finally(() => {
+    if (timer !== undefined) clearTimeout(timer);
+  });
+}
 
 export function useImagePreloader(options: PreloadOptions) {
   const {
@@ -111,36 +129,36 @@ export function useImagePreloader(options: PreloadOptions) {
       const frameIndex = actualFrames[idx];
       const img = new Image();
       createdImages.push(img);
-      const frameStr = String(frameIndex).padStart(padDigits, '0');
-      img.src = `${folderPath}/${filePrefix}${frameStr}.${fileExtension}`;
+      let settled = false;
 
       const advance = () => {
+        if (!active || settled) return;
+        settled = true;
         loadedCount++;
         reportProgress();
         loadNext();
       };
 
-      img.onload = async () => {
-        if (!active) return;
-
-        // Decode off-thread on GPU if supported
-        try {
-          if ('decode' in img) {
-            await img.decode();
-          }
-        } catch (e) {
-          console.warn(`GPU decode skipped for frame ${frameIndex}:`, e);
+      const finishWithImage = async () => {
+        if (!active || settled) return;
+        await decodeWithTimeout(img, DECODE_TIMEOUT_MS);
+        if (!active || settled) return;
+        if (img.naturalWidth > 0) {
+          loadedImages[idx] = img;
         }
-
-        if (!active) return;
-        loadedImages[idx] = img;
         advance();
       };
 
-      img.onerror = () => {
-        if (!active) return;
-        advance();
-      };
+      // Attach handlers BEFORE setting src so instant cache hits never miss onload
+      img.onload = finishWithImage;
+      img.onerror = advance;
+
+      const frameStr = String(frameIndex).padStart(padDigits, '0');
+      img.src = `${folderPath}/${filePrefix}${frameStr}.${fileExtension}`;
+
+      if (img.complete && img.naturalWidth > 0) {
+        void finishWithImage();
+      }
     };
 
     const workers = Math.min(MAX_CONCURRENT_PRELOADS, targetCount);
@@ -153,8 +171,10 @@ export function useImagePreloader(options: PreloadOptions) {
       createdImages.forEach((img) => {
         img.onload = null;
         img.onerror = null;
-        // Abort in-flight downloads when switching wings or unmounting
-        img.removeAttribute('src');
+        // Only abort genuinely in-flight downloads when switching wings or unmounting
+        if (!img.complete) {
+          img.removeAttribute('src');
+        }
       });
     };
   }, [cacheKey, frameCount, folderPath, filePrefix, fileExtension, padDigits, step, retryKey]);
