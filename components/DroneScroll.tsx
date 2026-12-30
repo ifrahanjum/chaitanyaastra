@@ -44,7 +44,7 @@ export const DroneScroll: React.FC = () => {
           style={{ opacity: titleOpacity, scale: titleScale, visibility: titleVisibility }}
           className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 pt-[80px] pb-14 pointer-events-none z-10"
         >
-          <span className="text-[9px] sm:text-xs md:text-sm font-mono text-black tracking-[0.2em] sm:tracking-[0.35em] pl-[0.2em] sm:pl-[0.35em] uppercase mb-3 sm:mb-4 whitespace-nowrap">
+          <span className="text-[9px] sm:text-xs md:text-sm font-mono text-black tracking-[0.16em] sm:tracking-[0.35em] pl-[0.16em] sm:pl-[0.35em] uppercase mb-3 sm:mb-4 max-w-[330px] sm:max-w-none leading-relaxed [text-wrap:balance]">
             DRONES, AEROMODELLING &amp; ROBOTIC TECH
           </span>
           <h1 className="text-[54px] sm:text-7xl md:text-9xl font-black tracking-[0.14em] sm:tracking-[0.18em] pl-[0.14em] sm:pl-[0.18em] uppercase text-black leading-none">
