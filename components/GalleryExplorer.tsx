@@ -114,7 +114,7 @@ export const GalleryExplorer: React.FC<GalleryExplorerProps> = ({ groups }) => {
               role="tab"
               aria-selected={isActive}
               onClick={() => handleTagChange(tag)}
-              className={`filter-pill ${isActive ? 'filter-pill-active' : ''}`}
+              className={`filter-pill ${tag === 'All' ? 'filter-pill-all' : ''} ${isActive ? 'filter-pill-active' : ''}`}
             >
               {tag} ({tagCount})
             </button>
@@ -122,7 +122,7 @@ export const GalleryExplorer: React.FC<GalleryExplorerProps> = ({ groups }) => {
         })}
       </div>
 
-      <p className="text-center font-mono text-[11px] uppercase tracking-[0.22em] text-white mb-10" aria-live="polite">
+      <p className="text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white mb-6 sm:mb-8" aria-live="polite">
         Showing {filteredGroups.length} of {groups.length} collections
       </p>
 

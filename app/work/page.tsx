@@ -377,11 +377,11 @@ export default function WorkPage() {
         <div className="section-inner-center">
           <h1>Our Work</h1>
           <p>About ASTRA, Technical Teams, Achievements &amp; Flagship Events</p>
-          <div className="flex justify-center flex-wrap gap-2.5 sm:gap-3 mt-8">
-            <a href="#about" className="filter-pill">About</a>
-            <a href="#projects" className="filter-pill">Teams</a>
-            <a href="#competitions" className="filter-pill">Achievements</a>
-            <a href="#events" className="filter-pill">Events</a>
+          <div className="grid grid-cols-2 gap-2.5 max-w-[320px] mx-auto sm:flex sm:flex-wrap sm:justify-center sm:max-w-none sm:gap-3 mt-8">
+            <a href="#about" className="filter-pill text-center">About</a>
+            <a href="#projects" className="filter-pill text-center">Teams</a>
+            <a href="#competitions" className="filter-pill text-center">Achievements</a>
+            <a href="#events" className="filter-pill text-center">Events</a>
           </div>
         </div>
       </section>

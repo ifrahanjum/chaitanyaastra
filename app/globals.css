@@ -900,7 +900,7 @@
 /* Gallery Filter & Lightbox */
 .filter-bar {
   max-width: var(--container-lg);
-  margin: 0 auto 28px;
+  margin: 0 auto 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -919,6 +919,28 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (max-width: 639px) {
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .filter-pill {
+    padding: 8px 10px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    min-height: 36px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .filter-pill-all {
+    grid-column: span 2 / span 2;
+  }
 }
 
 .filter-pill:hover {
