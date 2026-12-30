@@ -3,6 +3,7 @@
 import React from 'react';
 import { HeroScroll } from '@/components/HeroScroll';
 import { SubsystemStack } from '@/components/SubsystemStack';
+import { WingCrossNav } from '@/components/WingCrossNav';
 
 const rplSubsystems = [
   {
@@ -27,7 +28,7 @@ const rplSubsystems = [
 
 export default function RplPage() {
   return (
-    <div className="pb-16">
+    <div>
       {/* Cinematic Rocket Launch Scroll Sequence (shared & cached with home page) */}
       <HeroScroll
         eyebrow="ROCKET PROPULSION LABORATORY"
@@ -43,6 +44,7 @@ export default function RplPage() {
       />
 
       <SubsystemStack eyebrow="RPL DOMAINS" heading="Rocketry Disciplines" items={rplSubsystems} />
+      <WingCrossNav current="rpl" />
     </div>
   );
 }

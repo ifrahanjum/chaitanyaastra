@@ -3,6 +3,7 @@
 import React from 'react';
 import { SatelliteScroll } from '@/components/SatelliteScroll';
 import { SubsystemStack } from '@/components/SubsystemStack';
+import { WingCrossNav } from '@/components/WingCrossNav';
 
 const satSubsystems = [
   {
@@ -27,11 +28,12 @@ const satSubsystems = [
 
 export default function SatPage() {
   return (
-    <div className="pb-16">
+    <div>
       {/* Cinematic Satellite Scroll Sequence */}
       <SatelliteScroll />
 
       <SubsystemStack eyebrow="TEAM SATELLITE DOMAINS" heading="Satellite Disciplines" items={satSubsystems} />
+      <WingCrossNav current="sat" />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React from 'react';
 import { DroneScroll } from '@/components/DroneScroll';
 import { SubsystemStack } from '@/components/SubsystemStack';
+import { WingCrossNav } from '@/components/WingCrossNav';
 
 const dartSubsystems = [
   {
@@ -27,11 +28,12 @@ const dartSubsystems = [
 
 export default function DartPage() {
   return (
-    <div className="pb-16">
+    <div>
       {/* White Drone Canvas Sequence (Spline moved to /team) */}
       <DroneScroll />
 
       <SubsystemStack eyebrow="TEAM DART DOMAINS" heading="Drones, Aeromodelling & Robotics" items={dartSubsystems} />
+      <WingCrossNav current="dart" />
     </div>
   );
 }
