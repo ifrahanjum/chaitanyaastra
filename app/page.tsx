@@ -95,7 +95,7 @@ export default function HomePage() {
   };
 
   const wingSwitcher = (
-    <div className="flex flex-col items-center gap-4 mt-8 md:mt-10">
+    <div className="flex flex-col items-center gap-3.5 sm:gap-4 mt-7 md:mt-10">
       <div
         role="radiogroup"
         aria-label="Select subsystem animation"
@@ -111,7 +111,7 @@ export default function HomePage() {
               aria-checked={isChecked}
               onClick={() => setActiveWing(wing.id)}
               className={cn(
-                'min-w-[92px] sm:min-w-[116px] py-3 px-4 sm:px-7 font-mono text-xs font-bold tracking-[0.22em] uppercase border-2 transition-colors duration-200 cursor-pointer',
+                'min-w-[88px] sm:min-w-[116px] py-2.5 sm:py-3 px-3.5 sm:px-7 font-mono text-[11px] sm:text-xs font-bold tracking-[0.2em] sm:tracking-[0.22em] pl-[calc(0.875rem+0.2em)] sm:pl-[calc(1.75rem+0.22em)] uppercase border-2 transition-colors duration-200 cursor-pointer',
                 isLight
                   ? isChecked
                     ? 'bg-black text-white border-black focus-visible:outline-black'
@@ -130,7 +130,7 @@ export default function HomePage() {
       <Link
         href={current.href}
         className={cn(
-          'inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.25em] uppercase hover:underline py-1',
+          'inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] sm:tracking-[0.25em] uppercase hover:underline py-1',
           isLight ? 'text-black focus-visible:outline-black' : 'text-white'
         )}
       >

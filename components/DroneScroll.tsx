@@ -42,15 +42,15 @@ export const DroneScroll: React.FC = () => {
         {/* Landing title DART: Pure Black on white sequence */}
         <motion.div
           style={{ opacity: titleOpacity, scale: titleScale, visibility: titleVisibility }}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 pointer-events-none z-10"
+          className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 pt-[80px] pb-14 pointer-events-none z-10"
         >
-          <span className="text-xs sm:text-sm font-mono text-black tracking-[0.35em] uppercase mb-4">
+          <span className="text-[9px] sm:text-xs md:text-sm font-mono text-black tracking-[0.2em] sm:tracking-[0.35em] pl-[0.2em] sm:pl-[0.35em] uppercase mb-3 sm:mb-4 whitespace-nowrap">
             DRONES, AEROMODELLING &amp; ROBOTIC TECH
           </span>
-          <h1 className="text-6xl sm:text-7xl md:text-9xl font-black tracking-[0.18em] uppercase text-black leading-none">
+          <h1 className="text-[54px] sm:text-7xl md:text-9xl font-black tracking-[0.14em] sm:tracking-[0.18em] pl-[0.14em] sm:pl-[0.18em] uppercase text-black leading-none">
             DART
           </h1>
-          <div className="absolute bottom-8 md:bottom-14 flex flex-col items-center font-mono text-[10px] tracking-[0.25em] text-black">
+          <div className="absolute bottom-7 md:bottom-12 flex flex-col items-center font-mono text-[9px] sm:text-[10px] tracking-[0.25em] pl-[0.25em] text-black">
             <span>SCROLL TO EXPLORE</span>
           </div>
         </motion.div>

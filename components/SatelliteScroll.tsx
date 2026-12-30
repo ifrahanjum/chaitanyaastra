@@ -43,6 +43,13 @@ export const SatelliteScroll: React.FC = () => {
 
         {/* Ambient Dark Overlay to protect text legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60 pointer-events-none" />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 90% 52% at 50% 50%, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.24) 58%, rgba(0,0,0,0) 100%)',
+          }}
+        />
 
         {/* 1. Header Overlay (Subsystem Title) */}
         <motion.div
@@ -52,18 +59,18 @@ export const SatelliteScroll: React.FC = () => {
             pointerEvents: titlePointerEvents,
             visibility: titleVisibility,
           }}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10"
+          className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 pt-[80px] pb-14 z-10"
         >
-          <span className="text-xs font-mono text-white tracking-[0.4em] uppercase mb-4">
+          <span className="text-[10px] sm:text-xs font-mono text-white tracking-[0.28em] sm:tracking-[0.4em] pl-[0.28em] sm:pl-[0.4em] uppercase mb-3 sm:mb-4 whitespace-nowrap">
             TEAM SATELLITE
           </span>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-[0.18em] uppercase text-white leading-none">
+          <h1 className="text-[54px] sm:text-7xl md:text-8xl font-black tracking-[0.14em] sm:tracking-[0.18em] pl-[0.14em] sm:pl-[0.18em] uppercase text-white leading-none">
             SAT
           </h1>
-          <p className="text-xs md:text-sm font-mono text-white tracking-[0.28em] uppercase mt-5 max-w-xl leading-relaxed [text-wrap:balance]">
+          <p className="text-[10px] sm:text-xs md:text-sm font-mono text-white tracking-[0.18em] sm:tracking-[0.28em] pl-[0.18em] sm:pl-[0.28em] uppercase mt-3 sm:mt-5 max-w-[310px] sm:max-w-xl leading-relaxed [text-wrap:balance]">
             CanSat &amp; CubeSat Systems
           </p>
-          <div className="absolute bottom-8 md:bottom-14 flex flex-col items-center font-mono text-[10px] tracking-[0.25em] text-white">
+          <div className="absolute bottom-7 md:bottom-12 flex flex-col items-center font-mono text-[9px] sm:text-[10px] tracking-[0.25em] pl-[0.25em] text-white">
             <span>SCROLL TO EXPLORE</span>
           </div>
         </motion.div>

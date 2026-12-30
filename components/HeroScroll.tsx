@@ -79,9 +79,18 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({
           fallbackImageUrl={fallbackImageUrl}
         />
 
-        {/* Ambient scrim only on dark sequences so light DART sequence stays pure */}
+        {/* Ambient scrim only on dark sequences so white typography stays legible over bright plumes/fuselage */}
         {!isLight && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40 pointer-events-none" />
+          <>
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50 pointer-events-none" />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse 90% 52% at 50% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.28) 58%, rgba(0,0,0,0) 100%)',
+              }}
+            />
+          </>
         )}
 
         {/* 1. Landing Introduction */}
@@ -92,21 +101,21 @@ export const HeroScroll: React.FC<HeroScrollProps> = ({
             pointerEvents: titlePointerEvents,
             visibility: titleVisibility,
           }}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10"
+          className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 pt-[80px] pb-14 z-10"
         >
-          <div className={`text-xs sm:text-sm font-mono ${textColor} tracking-[0.35em] uppercase mb-4`}>
+          <div className={`text-[9px] sm:text-xs md:text-sm font-mono ${textColor} tracking-[0.2em] sm:tracking-[0.35em] pl-[0.2em] sm:pl-[0.35em] uppercase mb-3 sm:mb-4 whitespace-nowrap`}>
             {eyebrow}
           </div>
-          <h1 className={`text-6xl sm:text-7xl md:text-9xl font-black tracking-[0.18em] uppercase ${textColor} leading-none`}>
+          <h1 className={`text-[54px] sm:text-7xl md:text-9xl font-black tracking-[0.14em] sm:tracking-[0.18em] pl-[0.14em] sm:pl-[0.18em] uppercase ${textColor} leading-none`}>
             {title}
           </h1>
-          <div className={`text-xs md:text-sm font-mono ${textColor} tracking-[0.22em] uppercase mt-5 max-w-xl leading-relaxed [text-wrap:balance]`}>
+          <div className={`text-[10px] sm:text-xs md:text-sm font-mono ${textColor} tracking-[0.16em] sm:tracking-[0.22em] pl-[0.16em] sm:pl-[0.22em] uppercase mt-3 sm:mt-5 max-w-[310px] sm:max-w-xl leading-relaxed [text-wrap:balance]`}>
             {subtitle}
           </div>
 
           {heroSlot}
 
-          <div className={`absolute bottom-8 md:bottom-14 flex flex-col items-center font-mono text-[10px] tracking-[0.25em] ${textColor}`}>
+          <div className={`absolute bottom-7 md:bottom-12 flex flex-col items-center font-mono text-[9px] sm:text-[10px] tracking-[0.25em] pl-[0.25em] ${textColor}`}>
             <span>{scrollHint}</span>
           </div>
         </motion.div>
