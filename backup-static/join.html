@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="css/style.css?v=1.1" />
+    <script src="js/script.js" defer></script>
+    <title>ASTRA - Join Us</title>
+  </head>
+  <body>
+    <!-- Custom Cursor Overlay -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <div id="overlay"></div>
+    <div id="mobile-menu" class="mobile-main-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="rpl.html">RPL Subsystem</a></li>
+        <li><a href="dart.html">DART Subsystem</a></li>
+        <li><a href="sat.html">SAT Subsystem</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="competitions.html">Competitions</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="sponsors.html">Sponsors</a></li>
+        <li><a href="join.html">Join Us</a></li>
+      </ul>
+    </div>
+    <header class="main-header">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-text">ASTRA</span>
+        </a>
+      </div>
+      <nav class="desktop-main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="dropdown">
+            <a href="#">Wings</a>
+            <ul class="dropdown-menu">
+              <li><a href="rpl.html">RPL Subsystem</a></li>
+              <li><a href="dart.html">DART Subsystem</a></li>
+              <li><a href="sat.html">SAT Subsystem</a></li>
+            </ul>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="competitions.html">Competitions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="join.html" style="color: #fff; border-bottom: 1px solid #fff;">Join Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hamburger Menu -->
+    <button id="menu-btn" class="hamburger" type="button">
+      <span class="hamburger-top"></span>
+      <span class="hamburger-middle"></span>
+      <span class="hamburger-bottom"></span>
+    </button>
+
+    <div class="form-container">
+      <div class="glass-panel">
+        <div class="status-indicator" style="margin-bottom: 20px;">
+          <div class="status-dot"></div>
+          <span>ASTRA COMMUNITY GATEWAY ACTIVE</span>
+        </div>
+        
+        <h2 style="font-size: 32px; font-weight: 900; margin-bottom: 20px; letter-spacing: 2px;">JOIN THE MISSION</h2>
+        <p style="color: #ccc; line-height: 1.6; margin-bottom: 30px; text-transform: none;">
+          ASTRA is looking for passionate builders, designers, and thinkers. First-year students are welcome to share their space exploration ideas or ask how they can join our exclusive community wing.
+        </p>
+
+        <!-- secure input form meeting audit rules -->
+        <form id="ideas-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="user-name">Full Name</label>
+            <input class="form-input" type="text" id="user-name" name="name" required placeholder="John Doe" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="user-email">Email Address</label>
+            <input class="form-input" type="email" id="user-email" name="email" required placeholder="johndoe@cbit.org.in" autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="user-idea">Your Project Idea or Query</label>
+            <textarea class="form-textarea" id="user-idea" name="idea" required placeholder="What would you like to build or explore with ASTRA?"></textarea>
+          </div>
+
+          <button class="form-submit-btn" type="submit">Submit Mission Request</button>
+        </form>
+
+        <div id="feedback-success" class="feedback-message feedback-success"></div>
+        <div id="feedback-error" class="feedback-message feedback-error"></div>
+      </div>
+    </div>
+
+    <footer>
+      <ul>
+        <li>ASTRA &copy; 2026</li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

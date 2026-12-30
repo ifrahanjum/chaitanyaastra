@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="css/style.css?v=1.1" />
+    <script src="js/script.js" defer></script>
+    <title>ASTRA - Gallery</title>
+    <style>
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 0 20px;
+      }
+      .gallery-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      }
+      .gallery-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 25px 45px rgba(0,0,0,0.6);
+      }
+      .gallery-img-container {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+        background: #000;
+      }
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .gallery-card:hover .gallery-img {
+        transform: scale(1.05);
+      }
+      .gallery-content {
+        padding: 25px;
+      }
+      .gallery-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .gallery-tag {
+        display: inline-block;
+        font-family: monospace;
+        font-size: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #00ff66;
+        padding: 4px 8px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .gallery-desc {
+        font-size: 14px;
+        color: #bbb;
+        line-height: 1.5;
+        text-transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Custom Cursor Overlay -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <div id="overlay"></div>
+    <div id="mobile-menu" class="mobile-main-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="rpl.html">RPL Subsystem</a></li>
+        <li><a href="dart.html">DART Subsystem</a></li>
+        <li><a href="sat.html">SAT Subsystem</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="competitions.html">Competitions</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="sponsors.html">Sponsors</a></li>
+        <li><a href="join.html">Join Us</a></li>
+      </ul>
+    </div>
+    <header class="main-header">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-text">ASTRA</span>
+        </a>
+      </div>
+      <nav class="desktop-main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="dropdown">
+            <a href="#">Wings</a>
+            <ul class="dropdown-menu">
+              <li><a href="rpl.html">RPL Subsystem</a></li>
+              <li><a href="dart.html">DART Subsystem</a></li>
+              <li><a href="sat.html">SAT Subsystem</a></li>
+            </ul>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="competitions.html">Competitions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html" style="color: #fff; border-bottom: 1px solid #fff;">Gallery</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="join.html">Join Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hamburger Menu -->
+    <button id="menu-btn" class="hamburger" type="button">
+      <span class="hamburger-top"></span>
+      <span class="hamburger-middle"></span>
+      <span class="hamburger-bottom"></span>
+    </button>
+
+    <section class="section-animate bg-gallery"></section>
+    
+    <div class="section-inner-center">
+      <h3>Gallery</h3>
+      <p>A Visual Chronicle of Flight Testing, Rocket Launches, and Tech Demonstrations</p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" style="margin-bottom: 120px;">
+      <!-- Card 1 -->
+      <div class="gallery-card">
+        <div class="gallery-img-container">
+          <img src="img/gallery-rocket.png" alt="Model Rocket Launch" class="gallery-img" />
+        </div>
+        <div class="gallery-content">
+          <div class="gallery-tag">RPL Propulsion</div>
+          <h4 class="gallery-title">Solid Rocket Launch</h4>
+          <p class="gallery-desc">
+            Static firing and launching of custom formulated solid rocket motors from the metal launch rail, capturing telemetry and exhaust smoke curves.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="gallery-card">
+        <div class="gallery-img-container">
+          <img src="img/gallery-drone.png" alt="Hexacopter Drone Flight" class="gallery-img" />
+        </div>
+        <div class="gallery-content">
+          <div class="gallery-tag">DART Robotics</div>
+          <h4 class="gallery-title">Autonomous Drone flight</h4>
+          <p class="gallery-desc">
+            Testing a custom-built heavy-lift carbon-fiber hexacopter during waypoint-guided surveillance runs over the flight field.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="gallery-card">
+        <div class="gallery-img-container">
+          <img src="img/gallery-satellite.png" alt="CanSat Workbench Assembly" class="gallery-img" />
+        </div>
+        <div class="gallery-content">
+          <div class="gallery-tag">SAT Telemetry</div>
+          <h4 class="gallery-title">CanSat Laboratory Assembly</h4>
+          <p class="gallery-desc">
+            Precision instrumentation of a micro-satellite prototype featuring BMP280, MPU6050, and 433 MHz LoRa transceiver components.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="gallery-card">
+        <div class="gallery-img-container">
+          <img src="img/gallery-event.png" alt="Space Tech Exhibition" class="gallery-img" />
+        </div>
+        <div class="gallery-content">
+          <div class="gallery-tag">Epic Events</div>
+          <h4 class="gallery-title">Celeste Tech Exhibition</h4>
+          <p class="gallery-desc">
+            CBIT students gathered around our aerospace display booth to interact with rocket prototypes and witness real-time telemetry demonstrations.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats" style="margin-bottom: 80px;">
+      <div>
+        <span class="counter" data-target="4">0</span>
+        <h4>Featured Galleries</h4>
+      </div>
+      <div>
+        <span class="counter" data-target="24">0</span>
+        <h4>Flight Records</h4>
+      </div>
+      <div>
+        <span class="counter" data-target="120">0</span>
+        <h4>Static Test Runs</h4>
+      </div>
+    </div>
+
+    <footer>
+      <ul>
+        <li>ASTRA &copy; 2026</li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

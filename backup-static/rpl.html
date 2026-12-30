@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="css/style.css?v=1.1" />
+    <script src="js/script.js" defer></script>
+    <title>ASTRA - Rocket Propulsion Laboratory</title>
+  </head>
+  <body>
+    <!-- Custom Cursor Overlay -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <div id="overlay"></div>
+    <div id="mobile-menu" class="mobile-main-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="rpl.html">RPL Subsystem</a></li>
+        <li><a href="dart.html">DART Subsystem</a></li>
+        <li><a href="sat.html">SAT Subsystem</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="competitions.html">Competitions</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="sponsors.html">Sponsors</a></li>
+        <li><a href="join.html">Join Us</a></li>
+      </ul>
+    </div>
+    <header class="main-header">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-text">ASTRA</span>
+        </a>
+      </div>
+      <nav class="desktop-main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="dropdown">
+            <a href="#" style="color: #fff; border-bottom: 1px solid #fff;">Wings</a>
+            <ul class="dropdown-menu">
+              <li><a href="rpl.html" style="color: #fff;">RPL Subsystem</a></li>
+              <li><a href="dart.html">DART Subsystem</a></li>
+              <li><a href="sat.html">SAT Subsystem</a></li>
+            </ul>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="competitions.html">Competitions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="join.html">Join Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hamburger Menu -->
+    <button id="menu-btn" class="hamburger" type="button">
+      <span class="hamburger-top"></span>
+      <span class="hamburger-middle"></span>
+      <span class="hamburger-bottom"></span>
+    </button>
+
+    <section class="section-animate bg-falcon-9"></section>
+    
+    <div class="section-inner-center">
+      <h3>RPL</h3>
+      <p>Rocket Propulsion Laboratory</p>
+    </div>
+
+    <!-- Subsystems Grid -->
+    <div class="grid-container">
+      <div class="glass-panel">
+        <h3 class="card-title">Structures</h3>
+        <p class="card-desc">
+          Responsible for designing a lightweight yet robust airframe, and developing reliable recovery systems to ensure safe post-flight retrieval of the rocket.
+        </p>
+      </div>
+
+      <div class="glass-panel">
+        <h3 class="card-title">Avionics</h3>
+        <p class="card-desc">
+          Builds the rocket's onboard intelligence, including flight computers, sensors, and telemetry systems for real-time monitoring and control.
+        </p>
+      </div>
+
+      <div class="glass-panel">
+        <h3 class="card-title">Propulsion</h3>
+        <p class="card-desc">
+          Handles the heart of the rocket designing, fabricating, and testing solid rocket motors to deliver optimal thrust and performance.
+        </p>
+      </div>
+    </div>
+
+    <!-- Rocket Stats -->
+    <div class="stats">
+      <div>
+        <span class="counter" data-target="12">0</span>
+        <h4>Static Tests</h4>
+      </div>
+      <div>
+        <span class="counter" data-target="24">0</span>
+        <h4>Solid Motors Tested</h4>
+      </div>
+      <div>
+        <span class="counter" data-target="1500">0</span>
+        <h4>Altitude Target (m)</h4>
+      </div>
+    </div>
+
+    <footer>
+      <ul>
+        <li>ASTRA &copy; 2026</li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
